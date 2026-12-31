@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { Star, SlidersHorizontal, ArrowRight, ChartPie } from "lucide-react";
+import { Star, ArrowRight, ChartPie } from "lucide-react";
 import { Spark } from "./Chart";
 import { Logo, Change } from "./Panels";
-import { metrics, sectors, type Workspace, useLocal } from "./model";
+import { metrics, sectors, type Workspace } from "./model";
 import { stocks, indices, type Stock, formatted } from "./data";
 
 export function Tabs({
@@ -63,14 +63,6 @@ function Table({ children, heads }: { children: ReactNode; heads: string[] }) {
     </div>
   );
 }
-const emptyFilter = {
-  sector: "All sectors",
-  min: 0,
-  pe: 0,
-  shariah: false,
-  yieldPct: 0,
-  volume: 0,
-};
 export function Markets({
   w,
   page,
@@ -80,19 +72,10 @@ export function Markets({
   page: string;
   sectorId: string;
 }) {
-  const list = page === "watchlist",
-    screen = page === "screener";
+  const list = page === "watchlist";
   const [query, search] = useState("");
-  const [saved, save] = useLocal<typeof emptyFilter | null>("filter", null);
-  const [filters, filter] = useState(
-    screen && saved
-      ? saved
-      : {
-          ...emptyFilter,
-          sector:
-            sectors.find((s) => encodeURIComponent(s) === sectorId) ??
-            emptyFilter.sector,
-        },
+  const [sector, setSector] = useState(
+    sectors.find((s) => encodeURIComponent(s) === sectorId) ?? "All sectors",
   );
   const [sort, setSort] = useState("Volume");
   const [map, display] = useState("List");
@@ -106,12 +89,7 @@ export function Markets({
           .join(" ")
           .toLowerCase()
           .includes(query.trim().toLowerCase()) &&
-        (filters.sector === "All sectors" || m.sector === filters.sector) &&
-        m.ratio >= filters.min &&
-        (!filters.pe || (m.pe > 0 && m.pe <= filters.pe)) &&
-        (!filters.shariah || m.shariah) &&
-        m.yieldPct >= filters.yieldPct &&
-        s[4] >= filters.volume
+        (sector === "All sectors" || m.sector === sector)
       );
     })
     .sort((a, b) =>
@@ -125,64 +103,7 @@ export function Markets({
     );
   return (
     <>
-      {screen ? (
-        <section className="card block">
-          <div className="row wrap">
-            <h2>
-              <SlidersHorizontal />
-              Stock filters
-            </h2>
-            <div className="flex">
-              <button
-                className="link"
-                onClick={() => {
-                  filter(emptyFilter);
-                  search("");
-                  save(null);
-                }}
-              >
-                Reset
-              </button>
-              <button className="outline" onClick={() => save(filters)}>
-                {JSON.stringify(filters) === JSON.stringify(saved)
-                  ? "Filters saved"
-                  : "Save filters"}
-              </button>
-            </div>
-          </div>
-          <div className="fields">
-            {(["min", "pe", "volume", "yieldPct"] as const).map((k, i) => (
-              <label key={k}>
-                {
-                  [
-                    "Min. settlement %",
-                    "Max. P/E",
-                    "Min. volume (M)",
-                    "Min. yield %",
-                  ][i]
-                }
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="Any"
-                  value={filters[k] || ""}
-                  onChange={(e) =>
-                    filter({ ...filters, [k]: Math.max(0, +e.target.value) })
-                  }
-                />
-              </label>
-            ))}
-          </div>
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={filters.shariah}
-              onChange={() => filter({ ...filters, shariah: !filters.shariah })}
-            />
-            Shariah screen · illustrative classifications
-          </label>
-        </section>
-      ) : list ? (
+      {list ? (
         <Stats
           items={[
             ["Watching", w.watch.length],
@@ -239,8 +160,8 @@ export function Markets({
           />
           <select
             aria-label="Sector"
-            value={filters.sector}
-            onChange={(e) => filter({ ...filters, sector: e.target.value })}
+            value={sector}
+            onChange={(e) => setSector(e.target.value)}
           >
             {["All sectors", ...new Set(sectors)].map((x) => (
               <option key={x}>{x}</option>

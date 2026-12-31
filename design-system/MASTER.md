@@ -20,6 +20,16 @@ Use `#dashboard` for My Dashboard. Lead with the member’s sample portfolio and
 
 [Markets](markets-1280.png) · [Settlements](settlements-1280.png) · [Predictions](predictions-1280.png) · [Academy](academy-1280.png) · [Mobile Academy](academy-375.png) · [Owner Studio](studio-1280.png) · [Publish a prediction](studio-prediction-1280.png)
 
+### Advanced stock screener
+
+[Desktop](screener-1440.png) · [Phone](screener-375.png) · [Dark theme](screener-dark.png) · [Settlement filter](screener-settlements.png)
+
+Open `#screener` to compare PSX stocks. Pick a preset or combine market, fundamental, settlement and technical filters. High settlement requires a UIN settlement ratio of at least 60% and a difference of at least 5 percentage points above the previous 20 sessions’ average. Keep quote and settlement dates visible separately.
+
+Switch column groups without losing filters. A symbol opens Stock Details and its UIN percentage opens the corresponding settlement report. Export CSV uses the current matches and sort order. Keep nine full rows visible at 1280 × 720 in the default view. On phones, collapse filters and pin the symbol while scrolling the other columns.
+
+Save filters stores a named screen in this browser, including the view and sort order. Reopen it from My Dashboard or Saved screens. Reset clears the current filters and preserves saved screens. Deleting a saved screen requires confirmation.
+
 ### Stock details
 
 [Desktop](stock-1440.png) · [Mobile](stock-375.png) · [Dark theme](stock-dark.png) · [Financial results](stock-financials.png)

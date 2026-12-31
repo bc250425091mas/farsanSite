@@ -10,6 +10,7 @@ import {
 import { findStock, useLocal, type Workspace } from "./model";
 import { stocks, formatted, type Stock } from "./data";
 import { Watchlist, Logo } from "./Panels";
+import { useScreens, matches } from "./screening";
 import { Stats } from "./Markets";
 
 const holdings = [
@@ -98,10 +99,7 @@ export function Dashboard({
   edit: () => void;
 }) {
   const [following] = useLocal<string[]>("following", []);
-  const [filter] = useLocal<Record<string, number | string | boolean> | null>(
-    "filter",
-    null,
-  );
+  const [screens] = useScreens();
   const ideas = w.ideas.filter((i) => following.includes(i.id));
   const [enrolled] = useLocal<string[]>("enrolled", []);
   const learning = w.library.filter(
@@ -250,19 +248,17 @@ export function Dashboard({
               <Bookmark />
               Saved screener
             </h2>
-            {filter ? (
-              <span>
-                {[
-                  filter.sector,
-                  filter.min && "UIN ≥ " + filter.min + "%",
-                  filter.pe && "P/E ≤ " + filter.pe,
-                  filter.volume && "Volume ≥ " + filter.volume + "M",
-                  filter.yieldPct && "Yield ≥ " + filter.yieldPct + "%",
-                  filter.shariah && "Shariah",
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
+            {screens.length ? (
+              screens.map((item) => (
+                <a
+                  className="row wrap textlink"
+                  href={"#screener/" + item.id}
+                  key={item.id}
+                >
+                  <span>{item.name}</span>
+                  <small>{matches(item, w.watch).length} stocks</small>
+                </a>
+              ))
             ) : (
               <small>Save a filter set in the screener to reuse it here.</small>
             )}

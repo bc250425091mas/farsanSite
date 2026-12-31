@@ -74,6 +74,9 @@ try {
   await p.getByLabel("Min. settlement %").fill("70");
   assert.equal(await p.locator("tbody tr").count(), 2);
   await button("Save filters").click();
+  await p.getByLabel("Screen name").fill("High settlement");
+  await button("Save screen").click();
+  await button("Saved").waitFor();
   await p.reload();
   await p.waitForSelector("tbody tr");
   assert.equal(await p.locator("tbody tr").count(), 2);

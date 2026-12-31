@@ -36,6 +36,7 @@ import { Brand, Home, PublicBar } from "./Home";
 import { useWorkspace } from "./model";
 import { Settlements } from "./Settlements";
 import { Markets } from "./Markets";
+import { Screener } from "./Screener";
 import { StockPage } from "./StockPage";
 import {
   PredictionsPage,
@@ -379,7 +380,7 @@ function App() {
           />
         )}
         <main id="main" tabIndex={-1}>
-          {page !== "home" && page !== "stock" && (
+          {page !== "home" && page !== "stock" && page !== "screener" && (
             <div className="page-title row">
               <div className="flex">
                 <h1>{title}</h1>
@@ -404,7 +405,9 @@ function App() {
             </div>
           )}
           <div key={screenKey} data-screen={active.slice(1)} className="page">
-            {["markets", "screener", "watchlist"].includes(page) ? (
+            {page === "screener" ? (
+              <Screener w={w} id={id} />
+            ) : ["markets", "watchlist"].includes(page) ? (
               <Markets w={w} page={page} sectorId={id} />
             ) : page === "stock" ? (
               <StockPage w={w} symbol={id} tab={sub} />

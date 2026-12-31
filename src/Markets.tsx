@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Star, ArrowRight, ChartPie } from "lucide-react";
+import { sectorLink } from "./sectorData";
 import { Spark } from "./Chart";
 import { Logo, Change } from "./Panels";
 import { metrics, sectors, type Workspace } from "./model";
@@ -147,7 +148,21 @@ export function Markets({
               Add stocks <ArrowRight />
             </a>
           ) : (
-            <Tabs items={["List", "Heatmap"]} value={map} onChange={display} />
+            <div className="flex wrap">
+              <a
+                className="link"
+                href={
+                  sector === "All sectors" ? "#sectors" : sectorLink(sector)
+                }
+              >
+                Sector analysis <ArrowRight aria-hidden="true" />
+              </a>
+              <Tabs
+                items={["List", "Heatmap"]}
+                value={map}
+                onChange={display}
+              />
+            </div>
           )}
         </div>
         <div className="filters">

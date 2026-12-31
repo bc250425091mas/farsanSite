@@ -20,6 +20,18 @@ Use `#dashboard` for My Dashboard. Lead with the member’s sample portfolio and
 
 [Markets](markets-1280.png) · [Settlements](settlements-1280.png) · [Predictions](predictions-1280.png) · [Academy](academy-1280.png) · [Mobile Academy](academy-375.png) · [Owner Studio](studio-1280.png) · [Publish a prediction](studio-prediction-1280.png)
 
+### Sector analysis
+
+[Desktop](sectors-1440.png) · [Phone](sectors-375.png) · [History in dark mode](sectors-dark.png) · [UIN settlements](sectors-settlements.png)
+
+Open `#sectors` from the navigation, the home heatmap heading, Markets or the Stock Details comparison. A link such as `#sectors/Banks/1M` preserves the selected sector and return period. The heatmap tiles still open the filtered market list.
+
+Rank all eight sectors by performance, settlement or historical return. Keep all eight rows visible at 1280 × 720. On phones, pin the sector name and scroll the other columns horizontally. Selecting a sector brings its chart and leading stocks into view. Each symbol links to Stock Details and its UIN percentage links to the settlement report.
+
+Use the same prices and share counts as Stock Details. For each period, compare the sector’s aggregate market value to its starting value and weight the return by its starting share of the 12-stock sample. The sector contributions sum to the sample return before rounding. This is an illustrative portfolio, separate from the PSX indices. The comparison chart uses five-minute closes for 1D and daily closes otherwise.
+
+UIN figures always use the latest completed report. Divide total settled shares by total traded shares across the sector, then compare with the mean of the preceding 20 daily sector ratios. Display the report date separately from the quote date.
+
 ### Advanced stock screener
 
 [Desktop](screener-1440.png) · [Phone](screener-375.png) · [Dark theme](screener-dark.png) · [Settlement filter](screener-settlements.png)

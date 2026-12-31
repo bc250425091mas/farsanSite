@@ -27,18 +27,13 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import {
-  stocks,
-  indices,
-  formatted,
-  chartSeries,
-  sectorsShown,
-  sectorMoves,
-} from "./data";
+import { stocks, indices, formatted, chartSeries } from "./data";
 import { Chart, Spark } from "./Chart";
 import { Logo, Change, Predictions } from "./Panels";
 import { metrics, type Workspace } from "./model";
 import { flows } from "./reports";
+import { sectorData, sectorLink } from "./sectorData";
+import type { Period } from "./stockData";
 import "./home.css";
 
 export function Brand() {
@@ -53,6 +48,7 @@ export function Brand() {
 const links = [
   "Home",
   "Markets",
+  "Sectors",
   "Settlements",
   "Screener",
   "Predictions",
@@ -248,18 +244,20 @@ function Summary() {
 }
 function Heatmap() {
   const [big, expand] = useState(false);
-  const [period, select] = useState("1D");
+  const [period, select] = useState<Period>("1D");
   return (
     <section className={"card heatmap " + (big ? "enlarged" : "")}>
       <div className="board-heading row">
         <h2>
           <LayoutGrid />
-          Sector Heatmap
+          <a href={sectorLink("Banks", period)} className="sector-entry">
+            Sector Heatmap <ArrowUpRight aria-hidden="true" />
+          </a>
         </h2>
         <div className="flex">
           <select
             value={period}
-            onChange={(e) => select(e.target.value)}
+            onChange={(e) => select(e.target.value as Period)}
             aria-label="Heatmap period"
           >
             <option>1D</option>
@@ -276,8 +274,7 @@ function Heatmap() {
         </div>
       </div>
       <div className="mosaic">
-        {sectorsShown.map((sector, i) => {
-          const n = sectorMoves[period][i];
+        {sectorData(period).sectors.map(({ name: sector, change: n }) => {
           return (
             <a
               key={sector}

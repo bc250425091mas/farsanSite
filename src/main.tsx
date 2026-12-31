@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   LayoutDashboard,
+  ChartPie,
   ChartCandlestick,
   Star,
   Layers,
@@ -36,6 +37,7 @@ import { Brand, Home, PublicBar } from "./Home";
 import { useWorkspace } from "./model";
 import { Settlements } from "./Settlements";
 import { Markets } from "./Markets";
+import { Sectors } from "./Sectors";
 import { Screener } from "./Screener";
 import { StockPage } from "./StockPage";
 import {
@@ -58,6 +60,7 @@ const groups: [string, [string, LucideIcon, string][]][] = [
       ["Home", ChartCandlestick, "#home"],
       ["My Dashboard", LayoutDashboard, "#dashboard"],
       ["Markets", ChartCandlestick, "#markets"],
+      ["Sectors", ChartPie, "#sectors"],
       ["Watchlist", Star, "#watchlist"],
       ["Settlements", Layers, "#settlements"],
       ["Screener", ScanSearch, "#screener"],
@@ -113,7 +116,7 @@ function App() {
           : page === "dashboard"
             ? "My Dashboard"
             : name || "Market Overview";
-  const screenKey = page === "settlements" ? page : active;
+  const screenKey = ["settlements", "sectors"].includes(page) ? page : active;
   useEffect(() => {
     document.title = title + " · Farsan PSX";
     window.scrollTo(0, 0);
@@ -380,7 +383,7 @@ function App() {
           />
         )}
         <main id="main" tabIndex={-1}>
-          {page !== "home" && page !== "stock" && page !== "screener" && (
+          {!["home", "stock", "screener", "sectors"].includes(page) && (
             <div className="page-title row">
               <div className="flex">
                 <h1>{title}</h1>
@@ -405,7 +408,9 @@ function App() {
             </div>
           )}
           <div key={screenKey} data-screen={active.slice(1)} className="page">
-            {page === "screener" ? (
+            {page === "sectors" ? (
+              <Sectors id={id} range={sub} />
+            ) : page === "screener" ? (
               <Screener w={w} id={id} />
             ) : ["markets", "watchlist"].includes(page) ? (
               <Markets w={w} page={page} sectorId={id} />

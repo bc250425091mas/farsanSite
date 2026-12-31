@@ -1,0 +1,526 @@
+.sector-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sector-entry:hover {
+  color: var(--blue);
+}
+.app h2 .sector-entry svg {
+  width: 14px;
+  color: var(--muted);
+}
+.sa,
+.sa-columns,
+.sa-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  align-content: start;
+}
+.sa {
+  margin-top: 15px;
+}
+.sa :is(a, button, [tabindex]) {
+  scroll-margin-top: 80px;
+}
+.sa-head .flex {
+  gap: 9px;
+}
+.sa-head h1 {
+  font-size: 21px;
+}
+.sa-period {
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  width: 100%;
+}
+.sa-period a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 33px;
+  font-weight: 560;
+  font-size: 13px;
+  border-radius: 6px;
+  color: var(--text);
+}
+.sa-period a:hover,
+.sa-summary a:hover {
+  background: var(--soft);
+}
+.sa-period a[aria-current] {
+  background: var(--blue);
+  color: var(--card);
+}
+.sa-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+}
+.sa-summary > * {
+  padding: 10px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.sa-summary > :nth-child(even) {
+  border-left: 1px solid var(--line);
+}
+.sa-summary > a {
+  border-top: 1px solid var(--line);
+}
+.sa-summary small,
+.sa-stocks small,
+.sa-legend small,
+.sa-foot,
+.sa-notes {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sa-summary small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 16px;
+}
+.sa-summary svg.lucide,
+.sa-stocks svg.lucide {
+  width: 13px;
+  height: 13px;
+}
+.sa-summary strong {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 14px;
+  letter-spacing: -0.35px;
+  gap: 2px 6px;
+}
+.sa-summary strong span {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.sa-summary > :first-child span {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.sa-breadth {
+  height: 4px;
+  border-radius: 4px;
+  width: 95%;
+  max-width: 150px;
+  overflow: hidden;
+  background: var(--red);
+}
+.sa-breadth i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-right: 2px solid var(--card);
+}
+.sa-ranks,
+.sa-detail {
+  min-width: 0;
+}
+.sa-views {
+  display: flex;
+  padding-inline: var(--pad);
+  gap: clamp(12px, 2vw, 24px);
+}
+.sa-views button {
+  position: relative;
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--text);
+  min-height: 46px;
+}
+.sa-views button:hover,
+.sa-views button[aria-pressed="true"],
+.sa-stocks td a:hover,
+.sa-ranks td a:hover,
+.sa-notes summary:hover {
+  color: var(--blue);
+}
+.sa-views button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+}
+.sa .scroll-table {
+  border-radius: 0;
+  scroll-padding-inline-start: 134px;
+}
+.sa table {
+  border-collapse: separate;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+.sa table :is(th, td) {
+  padding: 0 8px;
+  width: auto;
+  font-size: 12px;
+}
+.sa table :is(th, td):first-child {
+  padding-left: var(--pad);
+}
+.sa table :is(th, td):last-child {
+  padding-right: var(--pad);
+}
+.sa th {
+  height: 34px;
+}
+.sa th button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: end;
+  min-height: 34px;
+  gap: 4px;
+  width: 100%;
+}
+.sa th button svg {
+  width: 12px;
+  height: 12px;
+}
+.sa th[aria-sort],
+.sa th button:hover,
+.sa-active td:first-child a,
+.sa-stocks td:last-child a {
+  color: var(--blue);
+}
+.sa .scroll-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 var(--line);
+  width: 1%;
+}
+.sa .scroll-table td:first-child {
+  background: var(--card);
+}
+.sa .scroll-table tr:hover td {
+  background: var(--soft);
+}
+.sa .scroll-table .sa-active td {
+  background: var(--tint);
+}
+.sa .scroll-table .sa-active td:first-child {
+  box-shadow:
+    inset 3px 0 var(--blue),
+    1px 0 var(--line);
+}
+.sa td a {
+  display: flex;
+  align-items: center;
+  font-weight: 610;
+  min-height: 40px;
+  gap: 7px;
+}
+.sa-ranks td a svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.sa-ranks .sa-active svg {
+  color: var(--blue);
+}
+.sa .scroll-table td {
+  height: 46px;
+  padding-block: 0;
+}
+.sa-return {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+.sa-return span {
+  min-width: 59px;
+}
+.sa-return > div {
+  display: none;
+  position: relative;
+  width: clamp(62px, 6vw, 105px);
+  height: 20px;
+  background: linear-gradient(var(--muted), var(--muted)) center / 1px 100%
+    no-repeat;
+}
+.sa-return i {
+  display: block;
+  position: absolute;
+  top: 5px;
+  height: 10px;
+  background: currentColor;
+  opacity: 0.85;
+  border-radius: 0 3px 3px 0;
+  left: 50%;
+}
+.sa-return i.negative {
+  left: auto;
+  right: 50%;
+  border-radius: 3px 0 0 3px;
+}
+.sa-uin {
+  font-weight: 600;
+}
+.sa-foot {
+  padding: 11px var(--pad);
+  border-top: 1px solid var(--line);
+  gap: 4px;
+}
+.sa-chart {
+  padding: var(--pad);
+}
+.sa-chart .row {
+  flex-wrap: wrap;
+}
+.sa-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--text);
+  margin: 12px 0 22px;
+}
+.sa-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sa-legend span::before {
+  content: "";
+  width: 13px;
+  border-top: 3px solid var(--graph);
+  border-radius: 2px;
+}
+.sa-legend span + span::before {
+  border-top: 2px dashed var(--muted);
+}
+.sa-legend small {
+  margin-left: auto;
+}
+.sa-plot {
+  position: relative;
+  height: 152px;
+  margin: 0 5px 26px 50px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  font-size: 10px;
+  color: var(--muted);
+  user-select: none;
+}
+.sa-plot svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+.sa-grid {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--line);
+}
+.sa-grid span {
+  white-space: nowrap;
+  position: absolute;
+  right: calc(100% + 7px);
+  transform: translateY(-55%);
+}
+.sa-axis {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  left: 0;
+  right: 0;
+  top: calc(100% + 12px);
+  white-space: nowrap;
+}
+.sa-plot i {
+  position: absolute;
+  height: 100%;
+  border-left: 1px dashed var(--blue);
+}
+.sa-plot b {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--graph);
+  border: 2px solid var(--card);
+  transform: translate(-50%, -50%);
+}
+.sa-stocks .row {
+  padding: 12px var(--pad);
+}
+.sa-stocks td:last-child a {
+  gap: 2px;
+  justify-content: end;
+}
+.sa-stocks td:last-child a:hover {
+  text-decoration: underline;
+}
+.sa-stocks td {
+  height: 44px;
+}
+.sa-stocks td .logo {
+  width: 24px;
+  height: 24px;
+  font-size: 9px;
+}
+.sa-notes {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.sa-notes p {
+  max-width: 82ch;
+}
+.sa-notes summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 530;
+  padding-block: 5px;
+}
+@media (max-width: 379px) {
+  .sa-stocks td .logo {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .sa .scroll-table :is(td, th) {
+    padding-inline: 5px;
+  }
+  .sa .scroll-table :is(td, th):first-child {
+    padding-left: 9px;
+  }
+  .sa th button {
+    gap: 2px;
+  }
+  .sa-return span {
+    min-width: 0;
+  }
+  .sa-legend {
+    gap: 4px 8px;
+    min-height: 32px;
+    align-content: center;
+  }
+}
+@media (max-width: 390px) {
+  .sa-stocks table :is(td, th) {
+    padding-inline: 5px;
+  }
+  .sa-axis span:nth-child(even),
+  .sa-summary svg.lucide {
+    display: none;
+  }
+  .sa-summary > * {
+    padding: 8px;
+  }
+}
+@media (min-width: 620px) {
+  .sa-period {
+    width: 304px;
+  }
+  .sa-summary {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sa-summary > * {
+    padding: 12px;
+  }
+  .sa-summary > a {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .sa-legend {
+    font-size: 12px;
+  }
+}
+@media (min-width: 724px) and (max-width: 1023px), (min-width: 1180px) {
+  .sa-return > div {
+    display: block;
+  }
+  .sa-ranks td a svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 3px;
+  }
+  .sa table td {
+    font-size: 13px;
+  }
+  .sa .scroll-table td:first-child {
+    width: 21%;
+  }
+}
+@media (min-width: 870px) {
+  .sa-summary > * {
+    padding: 12px 18px;
+    gap: 5px;
+  }
+  .sa-summary strong {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .sa-summary strong span {
+    font-size: 14px;
+  }
+  .sa-summary small,
+  .sa-stocks small {
+    font-size: 12px;
+  }
+  .sa-summary > :first-child span {
+    font-size: 23px;
+  }
+  .sa-summary > :nth-child(2) {
+    position: relative;
+  }
+  .sa-breadth {
+    position: absolute;
+    right: 8%;
+    width: min(25%, calc(100% - 151px));
+    bottom: 25%;
+    height: 7px;
+  }
+}
+@media (min-width: 1024px) {
+  .sa-columns {
+    grid-template-columns: minmax(0, 1.65fr) minmax(355px, 1fr);
+    align-items: start;
+  }
+  .sa-back {
+    display: none;
+  }
+  .sa .scroll-table td {
+    height: 49px;
+  }
+  .sa-plot {
+    height: clamp(140px, 11vw, 178px);
+  }
+  .sa-ranks td a {
+    min-height: 46px;
+  }
+}
+@media (min-width: 1321px) {
+  .sa table :is(th, td) {
+    padding-inline: 12px;
+  }
+  .sa-legend {
+    gap: 16px;
+  }
+  .sa-plot {
+    font-size: 11px;
+  }
+  .sa-ranks td a svg {
+    width: 19px;
+    height: 19px;
+  }
+  .sa .scroll-table td {
+    height: 52px;
+  }
+}

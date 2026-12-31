@@ -13,19 +13,14 @@ import {
   Newspaper,
   Star,
 } from "lucide-react";
-import {
-  sectorMoves,
-  sectorsShown,
-  stocks,
-  formatted as fmt,
-  type Stock,
-} from "./data";
+import { stocks, formatted as fmt, type Stock } from "./data";
 import { metrics, useLocal, type Workspace } from "./model";
 import { Change, Logo } from "./Panels";
 import { SymbolLink, Tabs } from "./Markets";
 import { session, settlement, reportDates } from "./reports";
 import { accounts, prices } from "./stockData";
 import { StockChart } from "./StockChart";
+import { sectorData, sectorLink } from "./sectorData";
 import "./stock.css";
 
 const sections = [
@@ -478,7 +473,9 @@ function Notices({ s, w, brief }: Context) {
 
 function Comparison({ s }: { s: Stock }) {
   const sector = metrics(s).sector;
-  const benchmark = sectorMoves["1D"][sectorsShown.indexOf(sector)];
+  const benchmark = sectorData("1D").sectors.find(
+    (row) => row.name === sector,
+  )!.change;
   const peers = stocks.filter((t) => t !== s && metrics(t).sector === sector);
   const [other, select] = useState("");
   const additional = stocks.filter((t) => t !== s && !peers.includes(t));
@@ -519,7 +516,7 @@ function Comparison({ s }: { s: Stock }) {
             {signed(s[3] - benchmark)} pp
           </span>
         </div>
-        <a className="link" href={"#markets/" + encodeURIComponent(sector)}>
+        <a className="link" href={sectorLink(sector)}>
           View sector <ArrowRight />
         </a>
       </div>

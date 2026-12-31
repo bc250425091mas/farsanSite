@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Star, SlidersHorizontal, ArrowRight, ChartPie } from "lucide-react";
-import { Chart, Spark } from "./Chart";
+import { Spark } from "./Chart";
 import { Logo, Change } from "./Panels";
-import { metrics, sectors, type Workspace, findStock, useLocal } from "./model";
+import { metrics, sectors, type Workspace, useLocal } from "./model";
 import { stocks, indices, type Stock, formatted } from "./data";
 
 export function Tabs({
@@ -336,99 +336,6 @@ export function Markets({
               );
             })}
           </Table>
-        )}
-      </section>
-    </>
-  );
-}
-
-export function StockPage({ symbol, w }: { symbol: string; w: Workspace }) {
-  const [full, setFull] = useState(false);
-  const [tab, setTab] = useState("Fundamentals");
-  const s = findStock(symbol),
-    m = metrics(s);
-  const watched = w.watch.includes(s[0]);
-  return (
-    <>
-      <div className="row wrap">
-        <SymbolLink stock={s} />
-        <button className="outline" onClick={() => w.toggle(s[0])}>
-          <Star />
-          {watched ? "Remove from watchlist" : "Add to watchlist"}
-        </button>
-      </div>
-      <div className={"dashboard " + (full ? "expanded" : "")}>
-        <Chart stock={s} expanded={full} toggle={() => setFull(!full)} />
-        <section className="card block stack">
-          <h2>{m.sector}</h2>
-          {Object.entries({
-            "P/E ratio": m.pe || "—",
-            "Dividend yield": m.yieldPct + "%",
-            "UIN settlement": m.ratio + "%",
-            "20-session average": m.avg.toFixed(1) + "%",
-          }).map(([k, v]) => (
-            <div className="row line" key={k}>
-              <span>{k}</span>
-              <b>{v}</b>
-            </div>
-          ))}
-          <a className="link" href={"#settlements/" + s[0]}>
-            Settlement history <ArrowRight />
-          </a>
-          <a className="link" href={"#predictions/" + s[0]}>
-            Predictions <ArrowRight />
-          </a>
-          <a className="link" href="#academy/basics/1">
-            Price & volume lesson <ArrowRight />
-          </a>
-        </section>
-      </div>
-      <section className="card block stack">
-        <Tabs
-          items={["Fundamentals", "Comparison", "Announcements"]}
-          value={tab}
-          onChange={setTab}
-        />
-        {tab === "Fundamentals" ? (
-          <>
-            <h2>Financial snapshot</h2>
-            <p>
-              Based on the sample price of Rs. {s[2]}, estimated trailing
-              earnings per share are{" "}
-              {m.pe ? "Rs. " + (+s[2] / m.pe).toFixed(2) : "unavailable"}. The
-              indicated annual dividend is Rs.{" "}
-              {((+s[2] * m.yieldPct) / 100).toFixed(2)} per share.
-            </p>
-          </>
-        ) : tab === "Comparison" ? (
-          <>
-            {stocks
-              .filter(
-                (t) =>
-                  metrics(t).sector === m.sector ||
-                  t === stocks[0] ||
-                  t === stocks[2],
-              )
-              .map((t) => (
-                <div className="row" key={t[0]}>
-                  <SymbolLink stock={t} />
-                  <Change value={t[3]} />
-                </div>
-              ))}
-          </>
-        ) : (
-          <>
-            {w.research
-              .filter((a) => a.symbol === s[0])
-              .map((a) => (
-                <a key={a.id} className="link" href={"#research/" + a.id}>
-                  {a.title}
-                </a>
-              ))}
-            {!w.research.some((a) => a.symbol === s[0]) && (
-              <p>No sample notices for {s[0]}.</p>
-            )}
-          </>
         )}
       </section>
     </>

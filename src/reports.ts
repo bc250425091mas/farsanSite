@@ -11,12 +11,13 @@ export const flows = [
   ["Other local", 532, 547],
 ] as const;
 
-// Illustrative reporting sessions, newest first. Allow 20 selectable dates
-// plus the history required to plot the oldest selectable date.
+// Shared sample calendar, newest first. Stock charts also need a year of prices
+// and enough earlier sessions to calculate moving averages.
+export const historySessions = 339;
 const sessionDates: string[] = [];
 for (
   const d = new Date("2025-06-17T00:00:00Z");
-  sessionDates.length < 40;
+  sessionDates.length < historySessions;
   d.setUTCDate(d.getUTCDate() - 1)
 ) {
   const iso = d.toISOString().slice(0, 10);

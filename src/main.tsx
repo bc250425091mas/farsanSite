@@ -35,7 +35,8 @@ import "./pages.css";
 import { Brand, Home, PublicBar } from "./Home";
 import { useWorkspace } from "./model";
 import { Settlements } from "./Settlements";
-import { Markets, StockPage } from "./Markets";
+import { Markets } from "./Markets";
+import { StockPage } from "./StockPage";
 import {
   PredictionsPage,
   Research,
@@ -378,7 +379,7 @@ function App() {
           />
         )}
         <main id="main" tabIndex={-1}>
-          {page !== "home" && (
+          {page !== "home" && page !== "stock" && (
             <div className="page-title row">
               <div className="flex">
                 <h1>{title}</h1>
@@ -406,7 +407,7 @@ function App() {
             {["markets", "screener", "watchlist"].includes(page) ? (
               <Markets w={w} page={page} sectorId={id} />
             ) : page === "stock" ? (
-              <StockPage w={w} symbol={id} />
+              <StockPage w={w} symbol={id} tab={sub} />
             ) : page === "settlements" ? (
               <Settlements symbol={id} tab={sub} date={date} period={period} />
             ) : page === "predictions" ? (

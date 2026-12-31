@@ -20,6 +20,16 @@ Use `#dashboard` for My Dashboard. Lead with the member’s sample portfolio and
 
 [Markets](markets-1280.png) · [Settlements](settlements-1280.png) · [Predictions](predictions-1280.png) · [Academy](academy-1280.png) · [Mobile Academy](academy-375.png) · [Owner Studio](studio-1280.png) · [Publish a prediction](studio-prediction-1280.png)
 
+### Stock details
+
+[Desktop](stock-1440.png) · [Mobile](stock-375.png) · [Dark theme](stock-dark.png) · [Financial results](stock-financials.png)
+
+Use `#stock/HUBC` for the overview. Keep price, daily change, volume, market cap, the 52-week range and the watchlist control in a sticky header. Link each section by symbol, for example `#stock/HUBC/technicals`. On phones, scroll the section links horizontally and keep the active link visible.
+
+Default to a three-month candle chart. The one-day view uses five-minute bars. Longer views use daily bars with optional 20- and 50-session simple moving averages. Hover, touch or use the arrow keys on the chart to inspect values. Returns compare the current quote with the closing price before the selected window. RSI and MACD use daily closes. Support and resistance use the rolling 20-session low and high.
+
+Keep market and settlement dates distinct. Link the selected settlement period to the matching full report. Use the same browser storage as My Dashboard and Owner Studio for saved stocks, published ideas and follows. Prices, financials and notices are illustrative. Quarterly examples sum to the latest trailing year before display rounding.
+
 ### Settlement reports
 
 [Stock rankings and UIN history](settlements-1440.png) · [Phone](settlements-375.png) · [Dark theme](settlements-dark.png) · [Foreign investor flows](fipi-1440.png)

@@ -230,16 +230,6 @@ a.line:hover {
 .tiles a:hover {
   outline: 2px solid var(--blue);
 }
-.page .dashboard:has(.chart) > .card.stack {
-  align-self: stretch;
-  justify-content: space-between;
-}
-.page .dashboard > .stack {
-  min-width: 0;
-}
-.page .expanded > .card.stack {
-  grid-column: 1/-1;
-}
 .grid-two,
 .grid-three {
   display: grid;

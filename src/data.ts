@@ -64,3 +64,20 @@ export function chartSeries(seed: number, down: boolean) {
     return down ? 100 - scaled : scaled;
   });
 }
+
+export const sectorsShown = [
+  "Banks",
+  "Oil & gas",
+  "Technology",
+  "Cement",
+  "Power",
+  "Oil marketing",
+  "Fertilizer",
+  "Telecom",
+];
+
+export const sectorMoves: Record<string, number[]> = {
+  "1D": [1.82, 1.24, 2.16, -0.78, 0.94, -1.13, 0.57, -0.46],
+  "1W": [2.57, -1.67, 4.38, -1.08, 2.06, 0.48, -2.7, 3.24],
+  "1M": [6.58, 2.97, 5.67, 1.27, -1.47, 3.42, -4.36, 1.2],
+};

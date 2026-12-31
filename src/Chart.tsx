@@ -8,8 +8,6 @@ import {
   Minimize2,
 } from "lucide-react";
 import {
-  type Stock,
-  stocks,
   indices,
   noise,
   series,
@@ -58,10 +56,8 @@ export function Chart({
   initialIndex = 0,
   expanded,
   toggle,
-  stock,
 }: {
   initialIndex?: number;
-  stock?: Stock;
   expanded: boolean;
   toggle: () => void;
 }) {
@@ -69,21 +65,11 @@ export function Chart({
   const [range, period] = useState(0);
   const [candles, draw] = useState(false);
   const [hover, inspect] = useState<number | null>(null);
-  const market = stock
-    ? {
-        value: +stock[2],
-        change: (+stock[2] * stock[3]) / (100 + stock[3]),
-        volume: stock[4] + "M",
-        name: stock[0],
-      }
-    : indices[idx];
+  const market = indices[idx];
   const change = market.change * [1, 2.34, 6.27, 8.43, 14.2][range];
   const start = market.value - change;
   const down = change < 0;
-  const data = chartSeries(
-    (stock ? stocks.indexOf(stock) + 1 : idx) + range * 5,
-    down,
-  );
+  const data = chartSeries(idx + range * 5, down);
   const y = (v: number) => 187 - v * 1.56;
   const points = data.map((v, i) => i * 3 + "," + y(v)).join(" ");
   const price = (v: number) =>
@@ -109,14 +95,10 @@ export function Chart({
     >
       <div className="row chart-nav">
         <div className="tabs">
-          {stock ? (
-            <h2>{stock[0]} · PKR</h2>
-          ) : (
-            <h2>
-              <TrendingUp />
-              {market.name} Index
-            </h2>
-          )}
+          <h2>
+            <TrendingUp />
+            {market.name} Index
+          </h2>
         </div>
         <div className="flex">
           <button
@@ -197,14 +179,12 @@ export function Chart({
         {[120, 90, 60, 30, 0].map((v) => (
           <div className="rule" key={v} style={{ top: y(v) / 2.4 + "%" }}>
             <span>
-              {stock
-                ? price(v)
-                : formatted(
-                    Math.round(
-                      (start + (change * (down ? 100 - v : v)) / 100) / 10,
-                    ) * 10,
-                    0,
-                  )}
+              {formatted(
+                Math.round(
+                  (start + (change * (down ? 100 - v : v)) / 100) / 10,
+                ) * 10,
+                0,
+              )}
             </span>
           </div>
         ))}

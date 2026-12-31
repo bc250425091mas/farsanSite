@@ -1,0 +1,41 @@
+# Farsan PSX interface
+
+This English-only PSX prototype uses illustrative prices, reports, predictions, accounts and company marks. Login, registration, membership and alerts demonstrate the interface. There is no market feed, authentication, background monitoring, order entry, payment processing or remote publishing.
+
+## Public market overview
+
+[Desktop](home-1440.png) · [Phone](home-375.png) · [Dark mode](home-dark.png)
+
+The root URL and `#home` open the market overview. Use the sticky horizontal navigation on public pages and move navigation into a drawer on smaller screens. Keep search within reach. Each wordmark returns home.
+
+Start with the market status, demo label and four selectable indices. Pair the chart with market breadth and trading totals. Pair sortable movers with the interactive sector heatmap. Follow these with dated settlement highlights, investor flows, predictions, announcements, news and courses. Keep the skyline illustration in the Academy.
+
+Preserve at least four complete stock rows at 1280 × 720 and two at 375 × 812. On narrow screens, shorten the chart, arrange indices in two columns and prioritize symbol, price, percentage change, volume and the watchlist action. Allow wide report tables to scroll inside their panels.
+
+## Member and owner screens
+
+[My Dashboard](light.png) · [Dark](dark.png) · [Phone](mobile.png) · [Teal](teal.png) · [Violet](violet.png) · [Appearance settings](accents.png) · [Side by side](comparison.png)
+
+Use `#dashboard` for My Dashboard. Lead with the member’s sample portfolio and saved stocks. Keep followed predictions, price alerts, saved filters, course progress, notifications and membership here. Use the sidebar for personal tools and Owner Studio.
+
+[Markets](markets-1280.png) · [Settlements](settlements-1280.png) · [Predictions](predictions-1280.png) · [Academy](academy-1280.png) · [Mobile Academy](academy-375.png) · [Owner Studio](studio-1280.png) · [Publish a prediction](studio-prediction-1280.png)
+
+### Settlement reports
+
+[Stock rankings and UIN history](settlements-1440.png) · [Phone](settlements-375.png) · [Dark theme](settlements-dark.png) · [Foreign investor flows](fipi-1440.png)
+
+Use `#settlements` to open the latest sample report. A link such as `#settlements/HUBC/UIN/2025-06-17/10` restores the symbol, report, date and session count. The default report is from 17 June 2025 and the market snapshot is from 18 June. Dates and amounts are illustrative. The sample calendar is not an official PSX calendar.
+
+On desktop, keep the sortable stock list beside the selected symbol’s chart and dated table. On phones, place the chart first. The chart supports pointer, touch and arrow-key inspection. A dashed line marks the mean of the 20 sessions preceding the chosen report date. The 5D, 10D and 20D controls change the visible history while keeping that baseline fixed. Show differences in percentage points.
+
+Compare settled and traded volume from the same session. FIPI and LIPI show aggregate purchases, sales and signed net flows in millions of Pakistani rupees. Export CSV uses the selected report and current stock filters. History CSV uses the displayed session window for one stock or investor report.
+
+Try starring a stock on the homepage, opening its details, following the settlement link and opening the related lesson. Publish a sample prediction in Owner Studio, follow it in Predictions and review it on My Dashboard. Use sample content only. Changes stay in browser storage. Built-in lessons have slides. A newly added course accepts a public YouTube link and loads the player only on request.
+
+## Shared styling and verification
+
+Use Geist with tabular figures. White panels sit on a pale slate background. Blue marks actions and selected views. Pair green and red with signed values for gains and losses. Customize offers light and dark themes and blue, teal or violet accents. These choices persist in the browser.
+
+Use the color and typography variables in `src/style.css`. The compact layout in `src/home.css` uses 16 px panel padding, 14 px gaps and 12 px corners on desktop. Reduce spacing before reducing type size. Retain keyboard focus and readable labels.
+
+Run `npm ci` and `npm run dev` to review the site. Run `npm run build` for type checking and a static build. With the development server running on port 5173, run `npm test` for Chromium layout and interaction checks and to refresh these screenshots. Set `CHROMIUM_PATH` to override the browser path.

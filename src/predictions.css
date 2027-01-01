@@ -1,0 +1,569 @@
+.pd,
+.pd-board,
+.pd-side,
+.pd-detail,
+.pd-targets,
+.pd-draft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  align-content: start;
+  min-width: 0;
+}
+.pd {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.pd :is(button, a, summary, [tabindex], select) {
+  scroll-margin-top: 80px;
+}
+.pd-heading h1 {
+  font-size: 22px;
+}
+.pd .outline,
+.pd .solid {
+  font-size: 12px;
+  height: auto;
+  min-height: 35px;
+  padding: 6px 10px;
+  gap: 6px;
+}
+.pd .solid svg {
+  width: 16px;
+}
+.pd .solid:hover {
+  color: var(--card);
+}
+.pd .outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.pd small,
+.pd-method,
+.pd-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.pd-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: hidden;
+}
+.pd-stats > div {
+  display: grid;
+  align-content: start;
+  position: relative;
+  gap: 2px;
+  padding: 10px;
+  grid-column: span 2;
+  border-right: 1px solid var(--line);
+}
+.pd-stats > div:nth-child(n + 4) {
+  grid-column: span 3;
+  border-top: 1px solid var(--line);
+}
+.pd-stats > div:last-child {
+  border-right: 0;
+}
+.pd-stats strong {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.pd-stats small {
+  font-size: 11px;
+}
+.pd-stats small:first-child {
+  font-weight: 520;
+  color: var(--text);
+}
+.pd-stats i {
+  display: none;
+  width: 40px;
+  aspect-ratio: 1;
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+}
+.pd-stats i:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.pd-board {
+  align-items: start;
+}
+.pd-filters {
+  padding: 10px var(--pad);
+  gap: 8px;
+}
+.pd .switch {
+  padding: 3px;
+  gap: 1px;
+}
+.pd .switch button {
+  padding: 7px;
+  font-size: 12px;
+}
+.pd select {
+  min-height: 33px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.pd .scroll-table {
+  border-radius: 0 0 10px 10px;
+}
+.pd table {
+  border-spacing: 0;
+  border-collapse: separate;
+  white-space: nowrap;
+}
+.pd table :is(th, td) {
+  height: 33px;
+  font-size: 12px;
+  width: auto;
+  padding: 0 8px;
+}
+.pd table :is(th, td):first-child {
+  padding-left: var(--pad);
+}
+.pd table :is(th, td):last-child {
+  padding-right: var(--pad);
+}
+.pd .scroll-table td {
+  padding-block: 0;
+}
+.pd table td {
+  height: 44px;
+}
+.pd .scroll-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 var(--line);
+}
+.pd .scroll-table td:first-child {
+  background: var(--card);
+}
+.pd .scroll-table tr:hover td {
+  background: var(--soft);
+}
+.pd .scroll-table tr.pd-selected td {
+  background: var(--tint);
+}
+.pd tr.pd-selected td:first-child {
+  box-shadow: inset 3px 0 var(--blue);
+}
+.pd td a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  font-weight: 610;
+}
+.pd td a:hover,
+.pd td a[aria-current],
+.pd-method summary:hover {
+  color: var(--blue);
+}
+.pd td a small {
+  font-size: 10px;
+  display: block;
+  font-weight: 470;
+}
+.pd td .logo {
+  width: 24px;
+  height: 24px;
+  font-size: 9px;
+}
+.pd td svg.lucide,
+.pd-caption svg.lucide,
+.pd-level-values svg.lucide {
+  height: 12px;
+  width: 12px;
+  stroke-width: 2.4;
+  vertical-align: -2px;
+}
+.pd td .lucide-bookmark {
+  margin-left: 4px;
+  color: var(--blue);
+}
+.pd td .lucide-arrow-up-right {
+  color: var(--muted);
+}
+.pd-caption {
+  border-top: 1px solid var(--line);
+  padding: 10px var(--pad);
+  color: var(--muted);
+  font-size: 11px;
+  gap: 5px;
+}
+.pd-caption svg,
+.pd-level-values svg {
+  color: var(--green);
+}
+.pd-state {
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-weight: 570;
+  background: var(--soft);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pd-state[data-state="Active"] {
+  background: var(--tint);
+  color: var(--blue);
+}
+.pd-state[data-state="Target reached"] {
+  background: var(--mint);
+  color: var(--green);
+}
+.pd-state[data-state="Stopped"] {
+  background: color-mix(in srgb, var(--red) 9%, var(--card));
+  color: var(--red);
+}
+.pd-empty {
+  padding: 24px var(--pad);
+  margin: 0;
+  color: var(--text);
+}
+.pd-detail,
+.pd-targets {
+  padding: var(--pad);
+}
+.pd h3,
+.pd-review h3,
+.pd-draft h3 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+.pd h3 svg,
+.pd-review h3 svg {
+  width: 16px;
+  color: var(--blue);
+}
+.pd-detail p,
+.pd-review .pd-timeline p {
+  line-height: 1.6;
+  white-space: pre-line;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text);
+}
+.pd-levels {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 9px;
+  min-width: 0;
+}
+.pd-levels .row {
+  font-size: 12px;
+  color: var(--text);
+  gap: 5px;
+}
+.pd-levels .row b {
+  color: var(--ink);
+}
+.pd-track {
+  height: 4px;
+  position: relative;
+  border-radius: 4px;
+  margin: 20px 5px 15px;
+}
+.pd-track > * {
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: var(--card);
+}
+.pd-track i:first-child {
+  border-color: var(--red);
+}
+.pd-track i:nth-child(2) {
+  border-color: var(--ink);
+}
+.pd-track b {
+  background: var(--blue);
+  border-color: var(--card);
+  width: 13px;
+  height: 13px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.pd-level-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pd-level-values > div {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+.pd-level-values small,
+.pd-timeline small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pd-timeline,
+.pd-detail-nav {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.pd-timeline ol {
+  list-style: none;
+  margin: 12px 0 0 4px;
+  padding: 0;
+  font-size: 12px;
+}
+.pd-timeline li {
+  position: relative;
+  padding: 0 0 14px 15px;
+}
+.pd-timeline li:last-child {
+  padding-bottom: 0;
+}
+.pd-timeline li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 100%;
+  border-left: 1px solid var(--line);
+}
+.pd-timeline li:after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 5px;
+  background: var(--graph);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.pd-detail-nav .link {
+  font-size: 12px;
+}
+.pd-method {
+  line-height: 1.6;
+}
+.pd-method summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 550;
+}
+.pd-method p {
+  max-width: 90ch;
+}
+.pd-note {
+  margin-top: -7px;
+  line-height: 1.5;
+}
+.pd-targets .row small {
+  margin-left: auto;
+}
+.pd-targets .row strong {
+  width: 55px;
+  text-align: right;
+}
+.pd-targets progress {
+  display: block;
+  margin-top: 8px;
+  border: 0;
+  background: var(--soft);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pd-targets progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+.pd-targets progress::-webkit-progress-value {
+  background: var(--graph);
+  border-radius: 6px;
+}
+.pd-result {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: end;
+}
+.pd-result > div {
+  width: clamp(60px, 8vw, 140px);
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--line), var(--line)) center / 1px 100%
+    no-repeat;
+}
+.pd-result i {
+  position: absolute;
+  top: 5px;
+  height: 10px;
+  background: currentColor;
+  left: 50%;
+  border-radius: 2px;
+}
+.pd-result i.negative {
+  left: auto;
+  right: 50%;
+}
+.pd-result b {
+  min-width: 55px;
+}
+.pd-editor-fields,
+.pd-editor-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pd-editor-fields label:last-child {
+  grid-column: span 2;
+}
+.pd-editor-fields input,
+.pd-editor-options select {
+  width: 100%;
+}
+.pd-draft {
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.pd-confirm {
+  width: min(440px, 94%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.pd-confirm .block {
+  padding: 20px;
+}
+.pd-draft p.negative {
+  color: var(--red);
+}
+@media (max-width: 420px) {
+  .pd .outline,
+  .pd .solid {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .pd .switch button {
+    padding: 7px 6px;
+    font-size: 11px;
+  }
+  .pd .scroll-table td .logo {
+    display: none;
+  }
+  .pd table :is(td, th) {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .pd-stats > div {
+    padding: 8px;
+  }
+  .pd-stats small:first-child {
+    font-size: 10.5px;
+  }
+  .pd .pd-stats small:last-child {
+    font-size: 10px;
+  }
+  .pd .pd-stats div:nth-child(3) {
+    border-right: 0;
+  }
+  .pd-level-values > div {
+    font-size: 11px;
+  }
+  .pd-levels {
+    padding: 10px;
+  }
+  .pd .symbol small {
+    font-size: 11px;
+  }
+}
+@media (min-width: 660px) {
+  .pd-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .pd-stats > div,
+  .pd-stats > div:nth-child(n + 4) {
+    grid-column: auto;
+    border-top: 0;
+    padding: 12px var(--pad);
+  }
+  .pd-stats strong {
+    font-size: 22px;
+  }
+  .pd .switch button {
+    padding: 7px 11px;
+  }
+  .pd-editor-fields {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pd-editor-fields label,
+  .pd-editor-fields label:last-child {
+    grid-column: span 2;
+  }
+  .pd-editor-fields label:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 940px) {
+  .pd-stats i {
+    display: block;
+  }
+  .pd-stats small {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .pd table :is(th, td) {
+    padding-inline: 5px;
+    font-size: 11.5px;
+  }
+  .pd .scroll-table td a {
+    gap: 5px;
+  }
+  .pd-result > div {
+    width: 66px;
+  }
+}
+@media (min-width: 1024px) {
+  .pd-board {
+    grid-template-columns: minmax(0, 2.25fr) minmax(335px, 1fr);
+  }
+  .pd-back {
+    display: none;
+  }
+  .pd-side {
+    position: sticky;
+    top: 78px;
+    max-height: calc(100dvh - 92px);
+    overflow: auto;
+  }
+}
+@media (min-width: 1321px) {
+  .pd table td {
+    font-size: 13px;
+  }
+  .pd table :is(th, td) {
+    padding-inline: 10px;
+  }
+  .pd-level-values > div {
+    font-size: 13px;
+  }
+  .pd td a {
+    min-height: 49px;
+  }
+}

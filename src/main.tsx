@@ -40,13 +40,9 @@ import { Markets } from "./Markets";
 import { Sectors } from "./Sectors";
 import { Screener } from "./Screener";
 import { StockPage } from "./StockPage";
-import {
-  PredictionsPage,
-  Research,
-  Academy,
-  Community,
-  Membership,
-} from "./Insights";
+import { Research, Academy, Community, Membership } from "./Insights";
+import { PredictionsPage } from "./Predictions";
+import { status } from "./predictionData";
 import { Studio } from "./Studio";
 
 import { stocks, type Stock } from "./data";
@@ -116,7 +112,12 @@ function App() {
           : page === "dashboard"
             ? "My Dashboard"
             : name || "Market Overview";
-  const screenKey = ["settlements", "sectors"].includes(page) ? page : active;
+  const screenKey =
+    page === "predictions"
+      ? page + "/" + (id || "all")
+      : ["settlements", "sectors"].includes(page)
+        ? page
+        : active;
   useEffect(() => {
     document.title = title + " · Farsan PSX";
     window.scrollTo(0, 0);
@@ -188,7 +189,7 @@ function App() {
         <Icon />
         <span>{name}</span>
         {name === "Predictions" && (
-          <em>{w.ideas.filter((i) => i.status === "Active").length}</em>
+          <em>{w.ideas.filter((i) => status(i) === "Active").length}</em>
         )}
       </>
     );
@@ -383,7 +384,9 @@ function App() {
           />
         )}
         <main id="main" tabIndex={-1}>
-          {!["home", "stock", "screener", "sectors"].includes(page) && (
+          {!["home", "stock", "screener", "sectors", "predictions"].includes(
+            page,
+          ) && (
             <div className="page-title row">
               <div className="flex">
                 <h1>{title}</h1>
@@ -419,7 +422,7 @@ function App() {
             ) : page === "settlements" ? (
               <Settlements symbol={id} tab={sub} date={date} period={period} />
             ) : page === "predictions" ? (
-              <PredictionsPage w={w} symbol={id} />
+              <PredictionsPage w={w} symbol={id} selectedId={sub} />
             ) : page === "research" ? (
               <Research w={w} id={id} />
             ) : page === "academy" ? (
@@ -429,7 +432,7 @@ function App() {
             ) : page === "membership" ? (
               <Membership w={w} />
             ) : page === "studio" ? (
-              <Studio w={w} kind={id} />
+              <Studio w={w} kind={id} selectedId={sub} />
             ) : page === "dashboard" ? (
               <Dashboard
                 w={w}

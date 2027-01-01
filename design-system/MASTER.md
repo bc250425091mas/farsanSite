@@ -20,6 +20,16 @@ Use `#dashboard` for My Dashboard. Lead with the member’s sample portfolio and
 
 [Markets](markets-1280.png) · [Settlements](settlements-1280.png) · [Predictions](predictions-1280.png) · [Academy](academy-1280.png) · [Mobile Academy](academy-375.png) · [Owner Studio](studio-1280.png) · [Publish a prediction](studio-prediction-1280.png)
 
+### Predictions and performance
+
+[Prediction list](predictions-1440.png) · [Phone](predictions-375.png) · [Dark theme](predictions-dark.png) · [Record an update](prediction-update-1440.png) · [Performance](performance-1440.png)
+
+Open `#predictions` to compare entry prices, stops and up to three targets. Select a symbol for the full rationale, price levels and dated history. On phones keep symbols pinned while the table scrolls and bring the selected detail into view. Link to a specific record by symbol and ID, for example `#predictions/HUBC/HUBC`. Follows use that same ID in Stock Details and My Dashboard.
+
+Use `#studio/prediction` to draft an outlook. Publish it as active or awaiting entry. The stop must be below the entry and each successive target must be higher. In Owner Studio, select a published prediction or use the Owner Studio link on its detail panel. Confirm entry before recording hits. Use Target hit to keep the outlook active at an intermediate level and Target exit to close it. Confirmed updates append a dated note without changing the published levels. The demo calendar ends on 18 June 2025. The preview has no authentication or automatic price monitoring.
+
+Use `#predictions/performance` to filter by closing date and horizon. Only records with an exit price are scored. Target accuracy measures the fraction that reached the first target, including later stop-outs. Each higher target uses only eligible scored records. Profitable exits measure prices above entry. Average return uses one exit per prediction, the midpoint of any entry zone and equal weighting. Results are illustrative and exclude fees, dividends, slippage and partial exits. Unscored closures remain visible.
+
 ### Sector analysis
 
 [Desktop](sectors-1440.png) · [Phone](sectors-375.png) · [History in dark mode](sectors-dark.png) · [UIN settlements](sectors-settlements.png)

@@ -1,3 +1,4 @@
+import { ideaLink, status, hitCount } from "./predictionData";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Activity,
@@ -366,7 +367,7 @@ function Ideas({ s, w, brief }: Context) {
           <article key={i.id} className="eq-idea">
             <div className="row wrap">
               <div className="flex wrap">
-                <span className="badge">{i.status}</span>
+                <span className="badge">{status(i)}</span>
                 <small>
                   {i.period} · {i.time}
                 </small>
@@ -392,8 +393,12 @@ function Ideas({ s, w, brief }: Context) {
                 <b>{i.entry}</b>
               </div>
               <div>
-                <small>Target</small>
-                <b className="positive">{i.target}</b>
+                <small>
+                  Targets · {hitCount(i)}/{i.targets.length} hit
+                </small>
+                <b className="positive">
+                  {i.targets.map((t) => fmt(t)).join(" / ")}
+                </b>
               </div>
               <div>
                 <small>Stop loss</small>
@@ -401,6 +406,9 @@ function Ideas({ s, w, brief }: Context) {
               </div>
             </div>
             <p>{i.reason}</p>
+            <a className="link" href={ideaLink(i)}>
+              View prediction history <ArrowRight />
+            </a>
           </article>
         );
       })}

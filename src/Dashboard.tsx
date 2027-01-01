@@ -1,3 +1,4 @@
+import { ideaLink, status, hitCount } from "./predictionData";
 import {
   ArrowRight,
   Bell,
@@ -186,15 +187,14 @@ export function Dashboard({
               </small>
             )}
             {ideas.map((i) => (
-              <a
-                className="row line wrap"
-                href={"#predictions/" + i.symbol}
-                key={i.id}
-              >
+              <a className="row line wrap" href={ideaLink(i)} key={i.id}>
                 <b>{i.symbol}</b>
-                <span>Target {i.target}</span>
+                <span>Target {i.targets[0].toFixed(2)}</span>
+                <small>
+                  {hitCount(i)}/{i.targets.length} hit
+                </small>
                 <span>Stop {i.stop}</span>
-                <span className="badge">{i.status}</span>
+                <span className="badge">{status(i)}</span>
               </a>
             ))}
           </section>
@@ -271,7 +271,7 @@ export function Dashboard({
               <Bell />
               Notifications
             </h2>
-            <a className="link" href={"#predictions/" + w.ideas[0].symbol}>
+            <a className="link" href={ideaLink(w.ideas[0])}>
               New prediction for {w.ideas[0].symbol} <ArrowRight />
             </a>
           </section>

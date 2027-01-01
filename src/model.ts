@@ -1,11 +1,17 @@
+import { examples, upgradeIdeas } from "./predictionData";
 import { useEffect, useState } from "react";
 import { stocks, noise, type Stock } from "./data";
 
-export function useLocal<T>(name: string, initial: T) {
+export function useLocal<T>(
+  name: string,
+  initial: T,
+  migrate?: (stored: T) => T,
+) {
   const key = "farsan.demo." + name;
   const [value, set] = useState<T>(() => {
     try {
-      return JSON.parse(localStorage.getItem(key) ?? "null") ?? initial;
+      const stored = JSON.parse(localStorage.getItem(key) ?? "null") ?? initial;
+      return migrate ? migrate(stored) : stored;
     } catch {
       return initial;
     }
@@ -60,74 +66,6 @@ export function metrics(s: Stock) {
 }
 export const findStock = (ticker?: string) =>
   stocks.find((s) => s[0] === ticker) ?? stocks[0];
-export type Idea = {
-  id: string;
-  symbol: string;
-  entry: string;
-  target: string;
-  stop: string;
-  time: string;
-  period: string;
-  reason: string;
-  status: string;
-};
-export const examples: Idea[] = [
-  [
-    "HUBC",
-    "142 – 145",
-    "158.00",
-    "136.00",
-    "28 min ago",
-    "Active",
-    "The price has moved above a two-week range. Watch whether turnover holds and the close stays above the prior range.",
-  ],
-  [
-    "OGDC",
-    "228 – 232",
-    "249.00",
-    "221.00",
-    "2 hrs ago",
-    "Active",
-    "A recovery in oil and gas names coincides with higher settled volume. A close below support would weaken this view.",
-  ],
-  [
-    "SYS",
-    "527 – 535",
-    "566.00",
-    "512.00",
-    "Yesterday",
-    "Active",
-    "Higher lows suggest strengthening demand. Compare the next close with the sector before drawing conclusions.",
-  ],
-  [
-    "HBL",
-    "155 – 158",
-    "166.00",
-    "151.00",
-    "11 Jun 2025",
-    "Target reached",
-    "The sample reached its target after a recovery in bank shares.",
-  ],
-  [
-    "PPL",
-    "191 – 194",
-    "210.00",
-    "185.00",
-    "04 Jun 2025",
-    "Stopped",
-    "The price fell below the sample stop before reaching the target.",
-  ],
-].map(([symbol, entry, target, stop, time, status, reason]) => ({
-  id: symbol,
-  symbol,
-  entry,
-  target,
-  stop,
-  time,
-  status,
-  reason,
-  period: "2–4 weeks",
-}));
 export type Lesson = { title: string; summary: string; video?: string };
 export type Course = {
   id: string;
@@ -241,7 +179,7 @@ export function useWorkspace() {
     stocks.slice(0, 6).map((s) => s[0]),
   );
   const [pro, setPro] = useLocal("pro", false);
-  const [ideas, setIdeas] = useLocal("ideas", examples);
+  const [ideas, setIdeas] = useLocal("ideas", examples, upgradeIdeas);
   const [library, setLibrary] = useLocal("courses", courses);
   const [research, setResearch] = useLocal("research", articles);
   const [done, setDone] = useLocal<string[]>("done", []);

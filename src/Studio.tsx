@@ -10,11 +10,20 @@ import {
   ChartColumn,
 } from "lucide-react";
 import { Stats, Tabs } from "./Markets";
+import { DraftLevels, ManagePrediction } from "./PredictionStudio";
+import {
+  asOf,
+  horizons,
+  ideaLink,
+  manageLink,
+  status,
+  validateLevels,
+} from "./predictionData";
 import { stocks } from "./data";
 import { useLocal, type Workspace } from "./model";
 
 const tools = [
-  ["prediction", "Stock prediction", "Entry, target and stop loss", Crosshair],
+  ["prediction", "Stock prediction", "Entry, targets and stop loss", Crosshair],
   ["course", "Recorded course", "YouTube lecture and notes", BookOpen],
   ["research", "Research note", "Market briefs and notices", FileText],
   ["reports", "Report preview", "Settlement CSV format", Layers],
@@ -127,7 +136,15 @@ function ReportPreview() {
     </section>
   );
 }
-export function Studio({ w, kind }: { w: Workspace; kind: string }) {
+export function Studio({
+  w,
+  kind,
+  selectedId,
+}: {
+  w: Workspace;
+  kind: string;
+  selectedId: string;
+}) {
   const [category, choose] = useState("Prediction");
   const [error, issue] = useState("");
   const [drafts, setDrafts] = useLocal<Record<string, Record<string, string>>>(
@@ -158,30 +175,43 @@ export function Studio({ w, kind }: { w: Workspace; kind: string }) {
     } = fields;
     const id = String(Date.now());
     if (!body || (!prediction && !title)) {
-      issue("Complete the title and explanation.");
+      issue(
+        prediction
+          ? "Add a rationale and risks."
+          : "Complete the title and explanation.",
+      );
       return;
     }
     if (prediction) {
-      if (!(+stop < +entry && +entry < +target)) {
-        issue(
-          "For this example, enter a stop below the entry and a target above it.",
-        );
+      const targets = [target, fields.target2, fields.target3]
+        .filter(Boolean)
+        .map(Number);
+      if (fields.target3 && !fields.target2) {
+        issue("Add target 2 before target 3.");
         return;
       }
-      w.setIdeas([
-        {
-          id,
-          symbol,
-          entry,
-          target,
-          stop,
-          time: "Just posted",
-          status: "Active",
-          period,
-          reason: body,
-        },
-        ...w.ideas,
-      ]);
+      const invalid = validateLevels(+entry, +stop, targets);
+      if (invalid) {
+        issue(invalid);
+        return;
+      }
+      const idea = {
+        id,
+        symbol,
+        entry: (+entry).toFixed(2),
+        targets,
+        stop: (+stop).toFixed(2),
+        published: asOf,
+        time: "Just posted",
+        period,
+        reason: body,
+        pending: fields.mode === "waiting",
+        updates: [],
+      };
+      w.setIdeas([idea, ...w.ideas]);
+      setDrafts({ ...drafts, [kind]: {} });
+      location.hash = ideaLink(idea);
+      return;
     } else if (course) {
       const video = videoId(url);
       if (!video || !lesson) {
@@ -201,12 +231,9 @@ export function Studio({ w, kind }: { w: Workspace; kind: string }) {
     } else
       w.setResearch([{ id, symbol, title, body, category }, ...w.research]);
     setDrafts({ ...drafts, [kind]: {} });
-    location.hash = prediction
-      ? "predictions/" + symbol
-      : course
-        ? "academy"
-        : "research/" + id;
+    location.hash = course ? "academy" : "research/" + id;
   }
+  if (kind === "manage") return <ManagePrediction w={w} id={selectedId} />;
   if (!tool)
     return (
       <>
@@ -238,6 +265,9 @@ export function Studio({ w, kind }: { w: Workspace; kind: string }) {
         <section className="card block stack">
           <div className="row wrap">
             <h2>Published content</h2>
+            <a className="link" href="#predictions/performance">
+              Prediction performance <ArrowRight />
+            </a>
             <Tabs
               items={["Prediction", "Course", "Research"]}
               value={category}
@@ -246,8 +276,8 @@ export function Studio({ w, kind }: { w: Workspace; kind: string }) {
           </div>
           {(category === "Prediction"
             ? w.ideas.map((i) => [
-                i.symbol + " · " + i.status,
-                "#predictions/" + i.symbol,
+                i.symbol + " · " + i.entry + " · " + status(i) + " · Manage",
+                manageLink(i),
                 i.id,
               ])
             : category === "Course"
@@ -333,29 +363,46 @@ export function Studio({ w, kind }: { w: Workspace; kind: string }) {
             )}
             {prediction ? (
               <>
-                <div className="fields">
-                  {["Entry", "Target", "Stop"].map((name) => (
+                <div className="pd-editor-fields">
+                  {[
+                    ["entry", "Entry price"],
+                    ["stop", "Stop loss"],
+                    ["target", "Target 1"],
+                    ["target2", "Target 2"],
+                    ["target3", "Target 3"],
+                  ].map(([name, label], index) => (
                     <label key={name}>
-                      {name === "Stop" ? "Stop loss" : name} (Rs.)
+                      {label} (Rs.)
                       <input
                         type="number"
+                        name={name}
                         min="0.01"
-                        step=".01"
-                        name={name.toLowerCase()}
-                        defaultValue={draft[name.toLowerCase()]}
-                        required
+                        step="0.01"
+                        max="999999.99"
+                        defaultValue={draft[name]}
+                        required={index < 3}
+                        placeholder={index > 2 ? "Optional" : "0.00"}
                       />
                     </label>
                   ))}
                 </div>
-                <label>
-                  Time horizon
-                  <select name="period" defaultValue={draft.period}>
-                    <option>2–4 weeks</option>
-                    <option>1 week</option>
-                    <option>3 months</option>
-                  </select>
-                </label>
+                <div className="pd-editor-options">
+                  <label>
+                    Time horizon
+                    <select name="period" defaultValue={draft.period}>
+                      {horizons.map((h) => (
+                        <option key={h}>{h}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Entry status
+                    <select name="mode" defaultValue={draft.mode}>
+                      <option value="active">Active</option>
+                      <option value="waiting">Awaiting entry</option>
+                    </select>
+                  </label>
+                </div>
               </>
             ) : course ? (
               <>
@@ -433,11 +480,17 @@ export function Studio({ w, kind }: { w: Workspace; kind: string }) {
               Publishing updates this browser only. Use sample data and public
               links.
             </p>
+            {prediction && <DraftLevels draft={draft} />}
             {prediction && (
               <p>
                 Include the time horizon, the market evidence and the conditions
                 that would invalidate the idea.
               </p>
+            )}
+            {prediction && (
+              <a className="link" href="#studio">
+                Manage published predictions <ArrowRight />
+              </a>
             )}
             {course && (
               <p>

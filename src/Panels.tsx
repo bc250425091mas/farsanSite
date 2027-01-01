@@ -1,3 +1,4 @@
+import { ideaLink, status, type Idea } from "./predictionData";
 import { ArrowRight, ChevronRight, Plus, Star, Crosshair } from "lucide-react";
 import { stocks, type Stock } from "./data";
 import { Spark } from "./Chart";
@@ -128,7 +129,7 @@ export function Watchlist({
     </section>
   );
 }
-export function Predictions({ ideas }: { ideas: import("./model").Idea[] }) {
+export function Predictions({ ideas }: { ideas: Idea[] }) {
   return (
     <section className="card predictions">
       <div className="row section-title">
@@ -141,28 +142,38 @@ export function Predictions({ ideas }: { ideas: import("./model").Idea[] }) {
         </a>
       </div>
       {ideas
-        .filter((i) => i.status === "Active")
+        .filter((i) => status(i) === "Active")
         .slice(0, 2)
-        .map(({ id, symbol: ticker, entry, target, stop, time }) => (
-          <a className="call" key={id} href={"#predictions/" + ticker}>
-            <span className="flex">
-              <Logo ticker={ticker} />
-              <b>{ticker}</b>
-              <span className="tag">Active</span>
-              <small>{time}</small>
-            </span>
-            <span className="call-data">
-              {["Entry zone", "Target", "Stop loss"].map((l, i) => (
-                <span key={l}>
-                  <small>{l}</small>
-                  <b className={["", "positive", "negative"][i]}>
-                    {[entry, target, stop][i]}
-                  </b>
-                </span>
-              ))}
-            </span>
-          </a>
-        ))}
+        .map((idea) => {
+          const { id, symbol: ticker, entry, targets, stop, time } = idea;
+          return (
+            <a className="call" key={id} href={ideaLink(idea)}>
+              <span className="flex">
+                <Logo ticker={ticker} />
+                <b>{ticker}</b>
+                <span className="tag">Active</span>
+                <small>{time}</small>
+              </span>
+              <span className="call-data">
+                {[
+                  "Entry",
+                  targets.length > 1 ? "Target 1" : "Target",
+                  "Stop loss",
+                ].map((l, i) => (
+                  <span key={l}>
+                    <small>{l}</small>
+                    <b className={["", "positive", "negative"][i]}>
+                      {[entry, targets[0].toFixed(2), stop][i]}
+                    </b>
+                  </span>
+                ))}
+              </span>
+            </a>
+          );
+        })}
+      {!ideas.some((i) => status(i) === "Active") && (
+        <p className="block">No active predictions.</p>
+      )}
       <small className="note">
         Illustrative levels in PKR for layout review.
       </small>

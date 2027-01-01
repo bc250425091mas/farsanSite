@@ -9,130 +9,13 @@ import {
   ShieldCheck,
   Lock,
   MessagesSquare,
-  ChevronRight,
   PlayCircle,
   Crown,
   FileText,
-  Bookmark,
 } from "lucide-react";
-import { Tabs, Stats, SymbolLink } from "./Markets";
+import { Tabs, SymbolLink } from "./Markets";
 import { Logo } from "./Panels";
 import { findStock, useLocal, type Workspace, type Course } from "./model";
-
-export function PredictionsPage({
-  w,
-  symbol,
-}: {
-  w: Workspace;
-  symbol: string;
-}) {
-  const [following, follow] = useLocal<string[]>("following", []);
-  const [view, change] = useState("All");
-  const active = w.ideas.filter((i) => i.status === "Active").length;
-  const shown = w.ideas.filter(
-    (i) =>
-      (!symbol || symbol === i.symbol) &&
-      (view === "All" ||
-        (view === "Following"
-          ? following.includes(i.id)
-          : view === "Active"
-            ? i.status === "Active"
-            : i.status !== "Active")),
-  );
-  return (
-    <>
-      <Stats
-        items={[
-          ["Published", w.ideas.length],
-          ["Active", active],
-          [
-            "Target reached",
-            w.ideas.filter((i) => i.status === "Target reached").length,
-          ],
-          ["Stopped", w.ideas.filter((i) => i.status === "Stopped").length],
-        ]}
-      />
-      <div className="row wrap">
-        <Tabs
-          items={["All", "Active", "Closed", "Following"]}
-          value={view}
-          onChange={change}
-        />
-        {symbol ? (
-          <a className="link" href="#predictions">
-            Clear {symbol} filter
-          </a>
-        ) : (
-          <a href="#studio/prediction" className="link">
-            Owner Studio <ArrowRight />
-          </a>
-        )}
-      </div>
-      <div className="grid-two">
-        {shown.map((i) => {
-          const saved = following.includes(i.id);
-          return (
-            <article className="card block stack" key={i.id}>
-              <div className="row">
-                <SymbolLink stock={findStock(i.symbol)} />
-                <span className="badge">{i.status}</span>
-              </div>
-              <small>
-                Farsan PSX · {i.time} · {i.period}
-              </small>
-              <div className="levels">
-                {["Entry zone", "Target", "Stop loss"].map((t, j) => (
-                  <div key={t}>
-                    <small>{t}</small>
-                    <b className={["", "positive", "negative"][j]}>
-                      {[i.entry, i.target, i.stop][j]}
-                    </b>
-                  </div>
-                ))}
-              </div>
-              <p>{i.reason}</p>
-              <div className="row wrap actions">
-                <a className="link" href={"#settlements/" + i.symbol}>
-                  Settlement history <ChevronRight />
-                </a>
-                <button
-                  className="outline"
-                  aria-pressed={saved}
-                  onClick={() =>
-                    follow(
-                      saved
-                        ? following.filter((x) => x !== i.id)
-                        : [...following, i.id],
-                    )
-                  }
-                >
-                  <Bookmark fill={saved ? "currentColor" : "none"} />
-                  {saved ? "Following" : "Follow"}
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      {!shown.length && (
-        <div className="card block">
-          No matching predictions.{" "}
-          <a
-            className="textlink"
-            href="#predictions"
-            onClick={() => change("All")}
-          >
-            See all predictions
-          </a>
-        </div>
-      )}
-      <small>
-        Educational scenarios in PKR. Sample outcomes reflect price levels only,
-        without fees or assumed trades.
-      </small>
-    </>
-  );
-}
 
 export function Research({ w, id }: { w: Workspace; id: string }) {
   const [category, set] = useState("All");

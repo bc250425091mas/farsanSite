@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node home-review.mjs && node review.mjs && node journeys.mjs && node report-review.mjs && node stock-review.mjs && node screener-review.mjs && node sector-review.mjs"
+    "test": "node home-review.mjs && node review.mjs && node journeys.mjs && node report-review.mjs && node stock-review.mjs && node screener-review.mjs && node sector-review.mjs && node prediction-review.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.1",

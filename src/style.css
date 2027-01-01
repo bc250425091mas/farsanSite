@@ -561,6 +561,8 @@ main {
   height: clamp(200px, 16vw, 280px);
   margin-right: 61px;
   cursor: crosshair;
+  container-type: inline-size;
+  touch-action: pan-y pinch-zoom;
   color: var(--graph);
 }
 .plot svg {
@@ -613,19 +615,93 @@ main {
 .tooltip {
   position: absolute;
   top: 5px;
-  left: 9px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--card);
+  width: 232px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid #ffffff26;
+  background: #141e36;
+  color: #fff;
+  box-shadow: 0 3px 12px #08152c24;
   font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
 }
-.tooltip b {
-  display: block;
+@container (width > 490px) {
+  .tooltip {
+    left: calc(var(--point) + 12px);
+  }
+  .tooltip[data-flipped="true"] {
+    left: auto;
+    right: calc(100% - var(--point) + 12px);
+  }
 }
-.flipped {
-  left: auto;
-  right: 9px;
+.tip-heading,
+.tip-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.tip-heading {
+  border-bottom: 1px solid #ffffff30;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+.tooltip span {
+  color: #c6d1e6;
+}
+.tip-values .tip-row:first-child b {
+  font-size: 14px;
+}
+.tip-up {
+  color: #65ebc0;
+}
+.tip-down {
+  color: #ff92a5;
+}
+.tip-candles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+  font-size: 11px;
+}
+/* A narrow plot has more space above or below the point than beside it. */
+@container (max-width: 490px) {
+  .tooltip {
+    inset-inline: 0;
+    margin-inline: auto;
+    top: 1px;
+    width: min(100%, 234px);
+    padding: 4px 8px;
+    font-size: 11px;
+    line-height: 15px;
+  }
+  .tooltip[data-below="true"] {
+    top: auto;
+    bottom: 1px;
+  }
+  .tip-heading {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .tip-values {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 6px;
+  }
+  .tip-values .tip-row:first-child b {
+    font-size: 11px;
+  }
+  .tip-values .tip-row:nth-child(-n + 2) span {
+    display: none;
+  }
+  .tip-values .tip-row:nth-child(2) {
+    justify-content: end;
+  }
+  .tip-values .tip-row:nth-child(3) {
+    grid-column: 1/-1;
+  }
 }
 .axis {
   display: flex;

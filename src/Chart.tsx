@@ -1,4 +1,4 @@
-import { useState, useId } from "react";
+import { useState, useId, type CSSProperties, type PointerEvent } from "react";
 import {
   ArrowUpRight,
   ChartCandlestick,
@@ -15,14 +15,43 @@ import {
   formatted,
   periods,
 } from "./data";
+import { session } from "./reports";
+import { windows, type Period } from "./stockData";
 
-const times = [
-  ["9:30", "10:30", "11:30", "12:30", "13:30", "14:30"],
-  ["11 Jun", "12 Jun", "13 Jun", "16 Jun", "17 Jun", "18 Jun"],
-  ["19 May", "23 May", "29 May", "04 Jun", "12 Jun", "18 Jun"],
-  ["18 Mar", "04 Apr", "23 Apr", "12 May", "30 May", "18 Jun"],
-  ["Jun 24", "Sep 24", "Nov 24", "Jan 25", "Apr 25", "Jun 25"],
-];
+function timestamp(range: Period, point: number, full = false) {
+  if (range === "1D") {
+    const time = new Date(
+      Date.UTC(2025, 5, 18, 9, 30 + Math.round(point * 1.25)),
+    )
+      .toISOString()
+      .slice(11, 16);
+    return full ? time + " PKT" : time.replace(/^0/, "");
+  }
+  const daysAgo = Math.round(windows[range] * (1 - point / 240));
+  const date = daysAgo ? session(daysAgo - 1, true) : "18 Jun 2025";
+  if (full) return date;
+  const [day, month, year] = date.split(" ");
+  return range === "1Y" ? month + " " + year.slice(-2) : day + " " + month;
+}
+
+// The intraday bars split the sample session's volume into 120 equal time intervals.
+const bars = Array.from(
+  { length: 120 },
+  (_, i) =>
+    (5 + noise(i * 3) * 22) *
+    (1 + Math.abs(i / 60 - 1) ** 6) *
+    (0.45 + noise(i)),
+);
+const total = bars.reduce((sum, v) => sum + v, 0);
+function volumeAt(point: number, volume: string) {
+  const i = Math.floor(point / 2);
+  const weight =
+    bars.slice(0, i).reduce((sum, v) => sum + v, 0) +
+    (point % 2 ? bars[i] / 2 : 0);
+  return formatted((parseFloat(volume) * weight) / total) + "M";
+}
+const signed = (n: number) => (n > 0 ? "+" : "") + formatted(n);
+
 export function Spark({ seed, up }: { seed: number; up: boolean }) {
   const id = useId();
   const values = series(seed, 42, true);
@@ -72,16 +101,44 @@ export function Chart({
   const data = chartSeries(idx + range * 5, down);
   const y = (v: number) => 187 - v * 1.56;
   const points = data.map((v, i) => i * 3 + "," + y(v)).join(" ");
-  const price = (v: number) =>
-    formatted(start + (change * (down ? 100 - v : v)) / 100);
-  const labels = times[range];
-  const position = hover ?? 240;
-  const stamp =
-    range === 0
-      ? new Date(Date.UTC(2025, 5, 18, 9, 30 + Math.round(position * 1.25)))
-          .toISOString()
-          .slice(11, 16)
-      : labels[Math.round(position / 48)];
+  const value = (v: number) => start + (change * (down ? 100 - v : v)) / 100;
+  const price = (v: number) => formatted(value(v));
+  const interval = periods[range] as Period;
+  const labels = Array.from({ length: 6 }, (_, i) =>
+    timestamp(interval, i * 48),
+  );
+  const last = candles ? 59 : 240;
+  const position = Math.min(hover ?? last, last);
+  const point = candles ? (position + 1) * 4 : position;
+  const x = (candles ? point - 2 : point) / 2.4;
+  const top = y(data[point]) / 2.4;
+  const stamp = timestamp(interval, point, true);
+  const move = value(data[point]) - start;
+  const movementClass = move > 0 ? "tip-up" : move < 0 ? "tip-down" : undefined;
+  const delta = signed(move) + " (" + signed((move / start) * 100) + "%)";
+  const candle = candles ? data.slice(point - 4, point + 1) : [];
+  const fields = candles
+    ? [
+        ["Open", price(candle[0])],
+        ["High", price(Math.max(...candle))],
+        ["Close", price(candle[4])],
+        ["Low", price(Math.min(...candle))],
+      ]
+    : [
+        ["Index value", price(data[point])],
+        ["Change", delta],
+        ...(range === 0
+          ? [["Volume so far", volumeAt(point, market.volume)]]
+          : []),
+      ];
+  function inspectPointer(e: PointerEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const fraction = (e.clientX - rect.left) / rect.width;
+    const step = candles
+      ? Math.floor(fraction * 60)
+      : Math.round(fraction * 240);
+    inspect(Math.max(0, Math.min(last, step)));
+  }
   const summary = [
     [range ? "Start" : "Open", formatted(start)],
     ["High", price(Math.max(...data))],
@@ -149,43 +206,38 @@ export function Chart({
         role="slider"
         aria-label={market.name + " chart. Use arrow keys to inspect points"}
         aria-valuemin={0}
-        aria-valuemax={240}
+        aria-valuemax={last}
         aria-valuenow={position}
-        aria-valuetext={stamp + " " + price(data[position])}
+        aria-valuetext={[
+          stamp,
+          ...fields.map(([label, v]) => label + " " + v),
+        ].join(", ")}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          const keys: Record<string, number> = {
+            Home: 0,
+            End: last,
+            ArrowLeft: position - 1,
+            ArrowRight: position + 1,
+            ArrowDown: position - 1,
+            ArrowUp: position + 1,
+          };
+          if (Object.hasOwn(keys, e.key)) {
             e.preventDefault();
-            inspect(
-              Math.max(
-                0,
-                Math.min(240, position + (e.key === "ArrowLeft" ? -1 : 1)),
-              ),
-            );
+            inspect(Math.max(0, Math.min(last, keys[e.key])));
           }
           if (e.key === "Escape") inspect(null);
         }}
         onBlur={() => inspect(null)}
-        onPointerMove={(e) => {
-          const b = e.currentTarget.getBoundingClientRect();
-          inspect(
-            Math.min(
-              240,
-              Math.max(0, Math.round(((e.clientX - b.left) / b.width) * 240)),
-            ),
-          );
+        onPointerMove={inspectPointer}
+        onPointerDown={inspectPointer}
+        onPointerCancel={() => inspect(null)}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "touch") inspect(null);
         }}
-        onPointerLeave={() => inspect(null)}
       >
         {[120, 90, 60, 30, 0].map((v) => (
           <div className="rule" key={v} style={{ top: y(v) / 2.4 + "%" }}>
-            <span>
-              {formatted(
-                Math.round(
-                  (start + (change * (down ? 100 - v : v)) / 100) / 10,
-                ) * 10,
-                0,
-              )}
-            </span>
+            <span>{formatted(Math.round(value(v) / 10) * 10, 0)}</span>
           </div>
         ))}
         <svg viewBox="0 0 720 240" preserveAspectRatio="none" aria-hidden>
@@ -243,11 +295,7 @@ export function Chart({
               />
             </>
           )}
-          {Array.from({ length: 120 }, (_, i) => {
-            const h =
-              (5 + noise(i * 3) * 22) *
-              (1 + Math.abs(i / 60 - 1) ** 6) *
-              (0.45 + noise(i));
+          {bars.map((h, i) => {
             return (
               <rect
                 x={i * 6}
@@ -266,13 +314,35 @@ export function Chart({
           <div className="end-dot" style={{ top: y(data[240]) / 2.4 + "%" }} />
         )}
         {hover !== null && (
-          <div className="cross" style={{ left: hover / 2.4 + "%" }}>
-            <div className={"tooltip " + (hover > 138 ? "flipped" : "")}>
-              {stamp}
-              <b>{price(data[hover])}</b>
+          <>
+            <div className="cross" style={{ left: x + "%" }}>
+              <i style={{ top: top + "%" }} />
             </div>
-            <i style={{ top: y(data[hover]) / 2.4 + "%" }} />
-          </div>
+            <div
+              className="tooltip"
+              aria-hidden="true"
+              data-below={top < 50}
+              data-flipped={x > 50}
+              style={{ "--point": x + "%" } as CSSProperties}
+            >
+              <div className="tip-heading">
+                <b>{market.name}</b>
+                <span>{stamp}</span>
+              </div>
+              <div className={candles ? "tip-candles" : "tip-values"}>
+                {fields.map(([label, v]) => (
+                  <div className="tip-row" key={label}>
+                    <span>{label}</span>
+                    <b
+                      className={label === "Change" ? movementClass : undefined}
+                    >
+                      {v}
+                    </b>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
         )}
       </div>
       <div className="axis">
